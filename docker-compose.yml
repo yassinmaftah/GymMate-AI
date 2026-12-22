@@ -1,0 +1,33 @@
+name: gymmate-ai
+
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: gymmate-ai-lab
+
+    working_dir: /workspace
+
+    ports:
+      - "127.0.0.1:8888:8888"
+
+    volumes:
+      - .:/workspace
+
+    environment:
+      HF_HOME: /workspace/.cache/huggingface
+      HOME: /home/lab
+
+    shm_size: "2gb"
+
+    runtime: nvidia
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
